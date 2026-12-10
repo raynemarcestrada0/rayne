@@ -4,721 +4,774 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rayne Marc P. Estrada | Portfolio</title>
- <style>
-   /* Color Variables */
-:root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --border: #e2e8f0;
-}
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: rgba(29, 78, 216, 0.1);
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.16);
+    }
 
-body.dark {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --border: #334155;
-}
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --border: #1f2937;
+      --shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.65);
+    }
 
-/* Reset & Base Styles */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-html {
-  scroll-behavior: smooth;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  transition: background-color 0.25s, color 0.25s;
-}
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-.container {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-/* Navbar */
-.navbar {
-  position: sticky;
-  top: 0;
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
-  z-index: 100;
-}
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
 
-.nav-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 64px;
-}
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
 
-.logo {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-}
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
 
-.logo span {
-  color: var(--primary);
-}
+    .brand span {
+      color: var(--accent);
+    }
 
-.nav-links {
-  display: flex;
-  gap: 24px;
-}
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
 
-.nav-links a {
-  text-decoration: none;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  font-weight: 500;
-}
+    .nav-menu a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
 
-.nav-links a:hover {
-  color: var(--primary);
-}
+    .nav-menu a:hover {
+      color: var(--accent);
+    }
 
-/* Buttons */
-.btn-primary, .btn-outline {
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  transition: 0.2s;
-}
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-.btn-primary {
-  background-color: var(--primary);
-  color: #ffffff;
-  border: 1px solid var(--primary);
-}
+    .menu-toggle {
+      display: none;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
 
-.btn-primary:hover {
-  background-color: var(--primary-hover);
-}
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
 
-.btn-outline {
-  background-color: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-}
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
 
-.btn-outline:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-}
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
 
-/* Hero & Profile */
-.hero {
-  padding: 64px 0 48px;
-}
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
 
-.hero-grid {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
 
-.profile-box {
-  flex-shrink: 0;
-  width: 148px;
-  height: 148px;
-  border-radius: 50%;
-  border: 3px solid var(--primary);
-  overflow: hidden;
-  background-color: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    /* Hero Section */
+    .hero {
+      padding: 68px 0 48px;
+    }
 
-.profile-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-}
+    .hero-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
 
-.profile-fallback {
-  display: none;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--primary);
-  background-color: var(--surface);
-}
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
+    }
 
-.hero-text {
-  flex: 1;
-}
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.subtitle {
-  color: var(--primary);
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 8px;
-}
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
 
-.hero h1 {
-  font-size: 2.4rem;
-  line-height: 1.2;
-  margin-bottom: 14px;
-}
+    .avatar-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
 
-.hero-desc {
-  color: var(--text-muted);
-  max-width: 600px;
-  margin-bottom: 22px;
-}
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
 
-.hero-buttons {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
+    .hero-content h1 {
+      font-size: 2.35rem;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
 
-/* Sections & Cards */
-.section {
-  padding: 40px 0;
-}
+    .hero-content p {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 22px;
+    }
 
-.section-title {
-  font-size: 1.5rem;
-  margin-bottom: 20px;
-}
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-.card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 24px;
-}
+    /* Sections */
+    .section {
+      padding: 34px 0;
+    }
 
-/* Skills */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-}
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
 
-.skill-item {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  padding: 14px 16px;
-  border-radius: 8px;
-  font-weight: 500;
-  font-size: 0.95rem;
-  text-align: center;
-}
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
 
-/* Projects */
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
 
-.section-header .section-title {
-  margin-bottom: 0;
-}
+    .about-text {
+      color: var(--muted);
+    }
 
-.filter-buttons {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+    .about-text strong {
+      color: var(--text);
+    }
 
-.filter-btn {
-  background-color: var(--surface);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
 
-.filter-btn.active, .filter-btn:hover {
-  background-color: var(--primary);
-  color: #ffffff;
-  border-color: var(--primary);
-}
+    .skill-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-}
+    .skill-box:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
 
-.project-card {
-  cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
+    /* Filter Pills */
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-.project-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--primary);
-}
+    .filter-pill {
+      background-color: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-.project-card.hidden {
-  display: none;
-}
+    .filter-pill:hover,
+    .filter-pill.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
 
-.tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--primary);
-  margin-bottom: 8px;
-}
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 18px;
+    }
 
-.project-card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 8px;
-}
+    .project-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
 
-.project-card p {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  margin-bottom: 16px;
-}
+    .project-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
 
-.card-link {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--primary);
-}
+    .project-item.is-hidden {
+      display: none;
+    }
 
-/* Contact */
-.contact-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+    .project-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
 
-.email-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  background-color: var(--bg);
-  padding: 12px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-}
+    .project-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
 
-.feedback-msg {
-  font-size: 0.85rem;
-  color: #16a34a;
-  font-weight: 600;
-  min-height: 20px;
-}
+    .project-item p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
 
-/* Footer */
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 24px 0;
-  margin-top: 40px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.88rem;
-}
+    .project-action {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
 
-/* Modal */
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.55);
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 200;
-}
+    /* Contact */
+    .contact-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-.modal.open {
-  display: flex;
-}
+    .contact-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
 
-.modal-content {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  max-width: 480px;
-  width: 100%;
-  padding: 28px;
-  position: relative;
-}
+    .email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
 
-.close-btn {
-  position: absolute;
-  top: 14px;
-  right: 18px;
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: var(--text-muted);
-  cursor: pointer;
-}
+    .email-address {
+      font-weight: 600;
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
 
-.modal-content h3 {
-  font-size: 1.35rem;
-  margin-bottom: 10px;
-}
+    .status-text {
+      min-height: 20px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #16a34a;
+    }
 
-.modal-content p {
-  color: var(--text-muted);
-  margin-bottom: 14px;
-}
+    /* Footer */
+    .site-footer {
+      margin-top: 44px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
 
-.modal-list {
-  padding-left: 20px;
-  color: var(--text);
-  font-size: 0.92rem;
-}
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(2, 6, 23, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-.modal-list li {
-  margin-bottom: 6px;
-}
+    .modal-backdrop.is-open {
+      display: flex;
+    }
 
-/* Responsive Mobile */
-@media (max-width: 640px) {
-  .nav-links {
-    display: none;
-  }
-  .hero-grid {
-    flex-direction: column;
-    text-align: center;
-    gap: 20px;
-  }
-  .hero-buttons {
-    justify-content: center;
-  }
-  .hero h1 {
-    font-size: 1.9rem;
-  }
-}
- </style>
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
 
-  
-  <link rel="stylesheet" href="style.css" />
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+    }
+
+    .modal-dialog h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-dialog p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-points {
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+
+    .modal-points li {
+      margin-bottom: 6px;
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 20px;
+      }
+
+      .nav-menu.is-open {
+        display: flex;
+      }
+
+      .hero-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 20px;
+        gap: 22px;
+      }
+
+      .hero-cta {
+        justify-content: center;
+      }
+
+      .hero-content h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="logo">Rayne<span>.</span></a>
-      <nav class="nav-links">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#" class="brand">Rayne<span>.</span></a>
+
+      <nav id="navMenu" class="nav-menu">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button id="themeToggle" class="btn-outline" aria-label="Toggle Dark Mode">Dark Mode</button>
+
+      <div class="nav-actions">
+        <button id="themeBtn" type="button" class="btn btn-ghost">Dark</button>
+        <button id="menuBtn" type="button" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section with Profile -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="profile-box">
-        <img
-          src="profile.jpg"
-          alt="Rayne Marc P. Estrada"
-          class="profile-img"
-          onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='flex';"
-        />
-        <div id="profileFallback" class="profile-fallback" aria-hidden="true">RM</div>
-      </div>
+  <!-- Main Content -->
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="avatar-wrap">
+            <div class="avatar-inner">
+              <img
+                src="profile.jpg"
+                alt="Rayne Marc P. Estrada"
+                class="avatar-img"
+                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+              />
+              <div id="avatarFallback" class="avatar-fallback" aria-hidden="true">RM</div>
+            </div>
+          </div>
 
-      <div class="hero-text">
-        <p class="subtitle">BSIT-2A Student • Cavite State University</p>
-        <h1>Hi, I'm Rayne Marc P. Estrada</h1>
-        <p class="hero-desc">
-          Second-year Information Technology student and working student based in Silang, Cavite.
-          I build clean web portfolios, C++ console apps, SQL databases, and Arduino prototypes.
-        </p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn-primary">View Projects</a>
-          <a href="#contact" class="btn-outline">Get in Touch</a>
+          <div class="hero-content">
+            <span class="hero-badge">BSIT-2A • Cavite State University</span>
+            <h1>Rayne Marc P. Estrada</h1>
+            <p>
+              Second-year BSIT student and working student in Silang, Cavite.
+              I build clean web layouts, C++ console programs, SQL databases, and Arduino prototypes.
+            </p>
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">Explore Projects</a>
+              <a href="#contact" class="btn btn-ghost">Contact Me</a>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About Section -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
-      <div class="card">
-        <p>
-          I am currently pursuing a <strong>Bachelor of Science in Information Technology (BSIT-2A)</strong> 
-          at Cavite State University while working night shifts as a service crew member in Silang, Cavite. 
-          Balancing school and work has taught me discipline, time management, and hands-on problem solving.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Section -->
-  <section id="skills" class="section">
-    <div class="container">
-      <h2 class="section-title">Skills & Tools</h2>
-      <div class="skills-grid">
-        <div class="skill-item">HTML5 & CSS3</div>
-        <div class="skill-item">JavaScript</div>
-        <div class="skill-item">C++ Programming</div>
-        <div class="skill-item">SQL & XAMPP</div>
-        <div class="skill-item">Git & GitHub Pages</div>
-        <div class="skill-item">Arduino Prototyping</div>
-        <div class="skill-item">Visual Studio</div>
-        <div class="skill-item">Canva & CapCut</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Projects</h2>
-        <div class="filter-buttons">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="web">Web</button>
-          <button class="filter-btn" data-filter="cpp">C++ / SQL</button>
-          <button class="filter-btn" data-filter="hardware">Arduino</button>
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="panel">
+          <p class="about-text">
+            I am a <strong>BSIT-2A</strong> student at <strong>Cavite State University</strong> balancing
+            morning college classes with night-shift work in <strong>Silang, Cavite</strong>.
+            This routine keeps me disciplined, practical, and focused on improving my skills in
+            web development, programming, databases, and hardware prototyping.
+          </p>
         </div>
       </div>
+    </section>
 
-      <div class="projects-grid">
-        <!-- Project 1 -->
-        <div class="card project-card" data-category="web" onclick="openModal('campus')">
-          <span class="tag">Web / UI Design</span>
-          <h3>Campus Find System UI</h3>
-          <p>A clean lost-and-found management interface designed in Visual Studio for tracking campus items.</p>
-          <span class="card-link">View Details &rarr;</span>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="card project-card" data-category="cpp" onclick="openModal('appstore')">
-          <span class="tag">C++ Console</span>
-          <h3>C++ App Store Simulation</h3>
-          <p>Console-based application store featuring payment confirmation and simulated download progress loops.</p>
-          <span class="card-link">View Details &rarr;</span>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="card project-card" data-category="hardware" onclick="openModal('arduino')">
-          <span class="tag">Arduino</span>
-          <h3>LED Push-Button Circuit</h3>
-          <p>Breadboard microcontroller prototype using resistors and tactile switches to control LED states.</p>
-          <span class="card-link">View Details &rarr;</span>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="card project-card" data-category="web" onclick="openModal('portfolio')">
-          <span class="tag">HTML & CSS</span>
-          <h3>Personal & Family Portfolios</h3>
-          <p>Responsive static websites deployed on GitHub Pages featuring interactive cards and clean layouts.</p>
-          <span class="card-link">View Details &rarr;</span>
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title">Skills &amp; Tools</h2>
+        <div class="skills-grid">
+          <div class="skill-box">HTML5 &amp; CSS3</div>
+          <div class="skill-box">JavaScript</div>
+          <div class="skill-box">C++ Programming</div>
+          <div class="skill-box">SQL &amp; XAMPP</div>
+          <div class="skill-box">Git &amp; GitHub Pages</div>
+          <div class="skill-box">Arduino &amp; Breadboard</div>
+          <div class="skill-box">Visual Studio &amp; VS Code</div>
+          <div class="skill-box">Canva &amp; CapCut</div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="section">
-    <div class="container">
-      <h2 class="section-title">Contact</h2>
-      <div class="card contact-card">
-        <p>Silang, Cavite, Philippines</p>
-        <div class="email-box">
-          <span id="emailText">raynemarcestrada0@gmail.com</span>
-          <button id="copyEmailBtn" class="btn-primary">Copy Email</button>
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Projects</h2>
+          <div class="filter-group">
+            <button type="button" class="filter-pill active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="web">Web</button>
+            <button type="button" class="filter-pill" data-filter="cpp">C++ / SQL</button>
+            <button type="button" class="filter-pill" data-filter="hardware">Arduino</button>
+          </div>
         </div>
-        <p id="copyFeedback" class="feedback-msg"></p>
+
+        <div class="projects-grid">
+          <article class="project-item" data-category="web" onclick="openProjectModal('campus')">
+            <div>
+              <span class="project-tag">UI / System Design</span>
+              <h3>Campus Find Interface</h3>
+              <p>Lost-and-found management interface built in Visual Studio for tracking items on campus.</p>
+            </div>
+            <span class="project-action">See details &rarr;</span>
+          </article>
+
+          <article class="project-item" data-category="cpp" onclick="openProjectModal('appstore')">
+            <div>
+              <span class="project-tag">C++ Console</span>
+              <h3>App Store Console Sim</h3>
+              <p>Interactive C++ console simulation with app selection, payment confirmation, and download loops.</p>
+            </div>
+            <span class="project-action">See details &rarr;</span>
+          </article>
+
+          <article class="project-item" data-category="hardware" onclick="openProjectModal('arduino')">
+            <div>
+              <span class="project-tag">Arduino</span>
+              <h3>LED Push-Button Circuit</h3>
+              <p>Breadboard circuit using resistors and a push-button switch to control LED output.</p>
+            </div>
+            <span class="project-action">See details &rarr;</span>
+          </article>
+
+          <article class="project-item" data-category="web" onclick="openProjectModal('portfolio')">
+            <div>
+              <span class="project-tag">HTML &amp; CSS</span>
+              <h3>Personal &amp; Family Portfolios</h3>
+              <p>Static portfolio and showcase pages deployed on GitHub Pages with clean card layouts.</p>
+            </div>
+            <span class="project-action">See details &rarr;</span>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="panel contact-box">
+          <p class="contact-sub">Based in Silang, Cavite, Philippines — open for academic and entry-level web projects.</p>
+          <div class="email-row">
+            <span id="emailValue" class="email-address">raynemarcestrada0@gmail.com</span>
+            <button id="copyBtn" type="button" class="btn btn-primary">Copy Email</button>
+          </div>
+          <p id="copyStatus" class="status-text"></p>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container">
-      <p>&copy; <span id="year"></span> Rayne Marc P. Estrada. Built with HTML, CSS & JavaScript.</p>
+      <p>&copy; <span id="yearText"></span> Rayne Marc P. Estrada. All rights reserved.</p>
     </div>
   </footer>
 
   <!-- Project Modal -->
-  <div id="projectModal" class="modal" onclick="closeModalOutside(event)">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeModal()">&times;</button>
-      <span id="modalTag" class="tag"></span>
+  <div id="projectModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" aria-label="Close modal" onclick="closeProjectModal()">&times;</button>
+      <span id="modalTag" class="project-tag"></span>
       <h3 id="modalTitle"></h3>
       <p id="modalDesc"></p>
-      <ul id="modalList" class="modal-list"></ul>
+      <ul id="modalPoints" class="modal-points"></ul>
     </div>
   </div>
 
-  <script src="script.js">
-// 1. Set Current Year in Footer
-document.getElementById("year").textContent = new Date().getFullYear();
+  <script>
+    // Year
+    document.getElementById("yearText").textContent = new Date().getFullYear();
 
-// 2. Dark / Light Mode Toggle
-const themeToggle = document.getElementById("themeToggle");
-const savedTheme = localStorage.getItem("portfolio-theme");
+    // Theme Toggle
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("rayne-portfolio-theme");
 
-if (savedTheme === "dark") {
-  document.body.classList.add("dark");
-  themeToggle.textContent = "Light Mode";
-}
+    function syncThemeLabel() {
+      const darkActive = document.body.classList.contains("dark");
+      themeBtn.textContent = darkActive ? "Light" : "Dark";
+    }
 
-themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  const isDark = document.body.classList.contains("dark");
-  themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
-  localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
-});
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark");
+    }
+    syncThemeLabel();
 
-// 3. Project Category Filter
-const filterButtons = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach((btn) => btn.classList.remove("active"));
-    button.classList.add("active");
-
-    const filter = button.getAttribute("data-filter");
-
-    projectCards.forEach((card) => {
-      const category = card.getAttribute("data-category");
-      if (filter === "all" || filter === category) {
-        card.classList.remove("hidden");
-      } else {
-        card.classList.add("hidden");
-      }
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem(
+        "rayne-portfolio-theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+      );
+      syncThemeLabel();
     });
-  });
-});
 
-// 4. Project Details Modal
-const projectDetails = {
-  campus: {
-    tag: "Web / UI Design",
-    title: "Campus Find System UI",
-    desc: "A lost-and-found management system interface built in Visual Studio to help students report and claim lost items.",
-    points: [
-      "Clean dashboard for logging lost and found items",
-      "Organized item status indicators (Lost, Found, Claimed)",
-      "Designed with usability and clear navigation in mind"
-    ]
-  },
-  appstore: {
-    tag: "C++ Console",
-    title: "C++ App Store Simulation",
-    desc: "An interactive C++ console program simulating a digital app storefront.",
-    points: [
-      "Menu-driven browsing and app selection",
-      "Payment confirmation and balance validation",
-      "Simulated download progress bar using loops"
-    ]
-  },
-  arduino: {
-    tag: "Arduino Prototyping",
-    title: "LED Push-Button Circuit",
-    desc: "Hardware prototype built on a breadboard using an Arduino microcontroller.",
-    points: [
-      "Wired tactile push-button switch with pull-down resistor",
-      "Programmed digital input/output logic in Arduino IDE",
-      "Tested circuit stability and response timing"
-    ]
-  },
-  portfolio: {
-    tag: "HTML & CSS",
-    title: "Personal & Family Portfolios",
-    desc: "Static websites hosted on GitHub Pages showcasing personal profiles, family trees, and hobbies.",
-    points: [
-      "Built with semantic HTML5 and custom CSS layouts",
-      "Clickable card grids for clean visual presentation",
-      "Deployed and maintained via GitHub repositories"
-    ]
-  }
-};
+    // Mobile Menu
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
 
-const modal = document.getElementById("projectModal");
+    menuBtn.addEventListener("click", () => {
+      navMenu.classList.toggle("is-open");
+    });
 
-function openModal(projectKey) {
-  const data = projectDetails[projectKey];
-  if (!data) return;
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("is-open");
+      });
+    });
 
-  document.getElementById("modalTag").textContent = data.tag;
-  document.getElementById("modalTitle").textContent = data.title;
-  document.getElementById("modalDesc").textContent = data.desc;
+    // Project Filter
+    const filterPills = document.querySelectorAll(".filter-pill");
+    const projectItems = document.querySelectorAll(".project-item");
 
-  const list = document.getElementById("modalList");
-  list.innerHTML = "";
-  data.points.forEach((point) => {
-    const li = document.createElement("li");
-    li.textContent = point;
-    list.appendChild(li);
-  });
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach((item) => item.classList.remove("active"));
+        pill.classList.add("active");
 
-  modal.classList.add("open");
-}
+        const selected = pill.getAttribute("data-filter");
 
-function closeModal() {
-  modal.classList.remove("open");
-}
+        projectItems.forEach((card) => {
+          const category = card.getAttribute("data-category");
+          const show = selected === "all" || selected === category;
+          card.classList.toggle("is-hidden", !show);
+        });
+      });
+    });
 
-function closeModalOutside(event) {
-  if (event.target === modal) {
-    closeModal();
-  }
-}
-
-// 5. Copy Email Button
-const copyBtn = document.getElementById("copyEmailBtn");
-const emailText = document.getElementById("emailText").textContent;
-const feedback = document.getElementById("copyFeedback");
-
-copyBtn.addEventListener("click", () => {
-  navigator.clipboard.writeText(emailText).then(() => {
-    feedback.textContent = "Email copied to clipboard!";
-    setTimeout(() => {
-      feedback.textContent = "";
-    }, 2500);
-  });
-});
-  </script>
-</body>
-</html>
+    // Project Modal Data
+    const projectsData = {
+      campus: {
+        tag: "UI / System Design",
+        title: "Campus Find Interface",
+        desc: "A lost-and-found management interface built in Visual Studio to help organize reported and claimed items.",
+        points: [
